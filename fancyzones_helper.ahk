@@ -99,7 +99,6 @@ LayoutToZones(LayoutInfo, MonitorID) {
 	RowsPercentage := LayoutInfo["rows-percentage"]
 	ColumnsPercentage := LayoutInfo["columns-percentage"]
 	CellChildMap := LayoutInfo["cell-child-map"]
-	MsgBox(JSOn.stringify(CellChildMap))
 
 	Rows := LayoutInfo["rows"]
 	Columns := LayoutInfo["columns"]
@@ -234,11 +233,26 @@ Hotkeys := {
 	SelectKey: "LWin",
 	MoveKey: "LAlt",
 }
-ZonesMapping["1"] := [1,1]
-ZonesMapping["2"] := [1,2]
-ZonesMapping["3"] := [2,3]
-ZonesMapping["4"] := [2,1]
-ZonesMapping["5"] := [2,2]
+ZonesMapping["1"] := [
+	1,
+	1
+]
+ZonesMapping["2"] := [
+	1,
+	2
+]
+ZonesMapping["3"] := [
+	2,
+	3
+]
+ZonesMapping["4"] := [
+	2,
+	1
+]
+ZonesMapping["5"] := [
+	2,
+	2
+]
 
 ; ============================================================
 ; SET YOUR HOTKEYS ABOVE
