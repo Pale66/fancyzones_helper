@@ -161,6 +161,10 @@ WindowToZone(Target) {
 		Send "{Shift down}"
 	}
 	try {
+		if WinGetMinMax("ahk_id " hwnd) != 0 {
+			WinRestore "ahk_id " hwnd
+			Sleep Delay
+		}
 		PostMessage 0x112, 0xF010, , , "ahk_id " hwnd ; Grab window
 		MouseMove Target.X, Target.Y
 		Sleep Delay
