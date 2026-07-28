@@ -166,10 +166,10 @@ WindowToZone(Target) {
 			Sleep Delay
 		}
 		PostMessage 0x112, 0xF010, , , "ahk_id " hwnd ; Grab window
-		MouseMove Target.X, Target.Y
 		Sleep Delay
 		Click Target.X, Target.Y
 	} finally {
+		Send "{LButton up}"
 		if ShiftDrag {
 			Sleep Delay
 			Send "{Shift up}"
