@@ -15,7 +15,7 @@ Hotkeys and zone mappings are configured at the bottom of `fancyzones_helper.ahk
 
 ```
 Hotkeys := {
-    SelectKey: "LWin",
+    SelectKey: "Control",
     MoveKey: "LAlt",
 }
 ```
@@ -49,7 +49,7 @@ For example, `[2, 1]` means zone 1 on monitor 2.
 With the configuration above:
 
 ```
-LWin + 3  → select the window in monitor 2, zone 1
+Ctrl + 3  → select the window in monitor 2, zone 1
 LAlt + 3  → move the active window to monitor 2, zone 1
 ```
 

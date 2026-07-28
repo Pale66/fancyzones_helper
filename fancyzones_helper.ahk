@@ -234,7 +234,7 @@ ZonesMapping := Map()
 ; ============================================================
 
 Hotkeys := {
-	SelectKey: "LWin",
+	SelectKey: "Control",
 	MoveKey: "LAlt",
 }
 ZonesMapping["1"] := [
