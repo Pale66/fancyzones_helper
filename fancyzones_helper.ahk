@@ -12,7 +12,7 @@ GetGridLayoutParams(ZoneCount) {
 		Rows += 1
 	}
 	Rows -= 1
-	Columns := ZoneCount / Rows
+	Columns := Floor(ZoneCount / Rows)
 	if (Mod(ZoneCount, Rows)) != 0 {
 		Columns += 1
 	}
