@@ -11,7 +11,7 @@ The script uses a third-party JSON parsing library included in the repository.
 
 ## Configuration
 
-Hotkeys and zone mappings are configured at the bottom of `fancyzones_helper.ahk`.
+Copy `conf.example.ahk` to `conf.ahk` and configure your hotkeys and zone mappings there.
 
 ```
 Hotkeys := {
@@ -49,14 +49,11 @@ For example, `[2, 1]` means zone 1 on monitor 2.
 With the configuration above:
 
 ```
-Ctrl + 3  → select the window in monitor 2, zone 1
+Ctrl + 3  → select the window on monitor 2, zone 1
 LAlt + 3  → move the active window to monitor 2, zone 1
 ```
 
-## Layout support
+## Limitations
 
-Only **custom Grid layouts** are supported.
-
-Default FancyZones layouts can still be used by copying them in the FancyZones editor, which converts the copy into a custom layout.
-
-FancyZones configuration is read when the script starts. Restart the script after applying a new layout or changing FancyZones settings.
+Canvas layouts are **not** supported.
+Restart the script after applying a new layout or changing FancyZones settings.
