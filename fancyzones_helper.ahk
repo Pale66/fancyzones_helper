@@ -6,15 +6,34 @@ global IsBusy := false
 username := EnvGet("USERNAME")
 ConfigsDir := "C:\Users\" username "\AppData\Local\Microsoft\PowerToys\FancyZones\"
 
-GetGridLayoutParams(ZoneCount) {
-	Rows := 1
-	While (Floor(ZoneCount / Rows)) >= Rows {
-		Rows += 1
+GetPriorityGridLayout(ZoneCount) {
+	#Include priority_grid.ahk
+	return PriorityGridLayouts[ZoneCount]
+}
+
+GetDefaultGrid(Type, ZoneCount) {
+	if Type = "priority-grid" and ZoneCount > 10 {
+		Type := "grid"
 	}
-	Rows -= 1
-	Columns := Floor(ZoneCount / Rows)
-	if (Mod(ZoneCount, Rows)) != 0 {
-		Columns += 1
+	switch Type {
+		case "grid":
+			Rows := 1
+			While (Floor(ZoneCount / Rows)) >= Rows {
+				Rows += 1
+			}
+			Rows -= 1
+			Columns := Floor(ZoneCount / Rows)
+			if (Mod(ZoneCount, Rows)) != 0 {
+				Columns += 1
+			}
+		case "columns":
+			Columns := ZoneCount
+			Rows := 1
+		case "rows":
+			Rows := ZoneCount
+			Columns := 1
+		case "priority-grid":
+			return GetPriorityGridLayout(ZoneCount)
 	}
 	RowsPercentage := []
 	RowPercentage := Floor(10000 / Rows)
@@ -93,20 +112,18 @@ GetLayoutsPerMonitor(AppliedLayouts, ActiveMonitors) {
 GetZonesBoundaries(CustomLayouts, LayoutsPerMonitor) {
 	ZonesPerMonitor := Map()
 	for MonitorID, LayoutInfo in LayoutsPerMonitor {
-		switch LayoutInfo["LayoutType"] {
-			case "custom":
-				for LayoutParams in CustomLayouts {
-					if LayoutParams["uuid"] == LayoutInfo["LayoutUUID"] and LayoutParams["type"] == "grid" {
-						ZonesPerMonitor[MonitorID] := LayoutToZones(LayoutParams["info"], MonitorID)
-						break
-					}
+		LayoutType := LayoutInfo["LayoutType"]
+		if LayoutType == "custom" {
+			for LayoutParams in CustomLayouts {
+				if LayoutParams["uuid"] == LayoutInfo["LayoutUUID"] and LayoutParams["type"] == "grid" {
+					GridLayout := LayoutParams["info"]
+					break
 				}
-			case "rows": ;unsupported yet
-			case "columns": ;unsupported yet
-			case "grid": GridLayout := GetGridLayoutParams(LayoutInfo["ZoneCount"])
-				ZonesPerMonitor[MonitorID] := LayoutToZones(GridLayout, MonitorID)
-			case "priority-grid": ;unsupported yet
+			}
+		} else {
+			GridLayout := GetDefaultGrid(LayoutType, LayoutInfo["ZoneCount"])
 		}
+		ZonesPerMonitor[MonitorID] := LayoutToZones(GridLayout, MonitorID)
 	}
 	return ZonesPerMonitor
 }
