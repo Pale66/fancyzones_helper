@@ -7,6 +7,41 @@ global IsBusy := false
 username := EnvGet("USERNAME")
 ConfigsDir := "C:\Users\" username "\AppData\Local\Microsoft\PowerToys\FancyZones\"
 
+GetGridLayoutParams(ZoneCount) {
+	Rows := 1
+	While (Floor(ZoneCount / Rows)) >= Rows {
+		Rows += 1
+	}
+	Rows -= 1
+	Columns := ZoneCount / Rows
+	if (Mod(ZoneCount, Rows)) != 0 {
+		Columns += 1
+	}
+	RowsPercentage := []
+	RowPercentage := Floor(10000 / Rows)
+	Loop Rows
+		RowsPercentage.Push(RowPercentage)
+	ColumnsPercentage := []
+	ColumnPercentage := Floor(10000 / Columns)
+	Loop Columns
+		ColumnsPercentage.Push(ColumnPercentage)
+
+	CellChildMap := []
+	CellNumber := 0
+	Loop Rows {
+		Row := A_Index
+		CellChildMap.Push([])
+		Loop Columns {
+			CellChildMap[Row].Push(CellNumber)
+			if CellNumber < ZoneCount - 1 {
+				CellNumber += 1
+			}
+		}
+	}
+	LayoutInfo := Map("rows", Rows, "columns", Columns, "rows-percentage", RowsPercentage, "columns-percentage", ColumnsPercentage, "cell-child-map", CellChildMap)
+	return LayoutInfo
+}
+
 PercentToPixel(Percents, Resolution) {
 	Pixels := Integer(Percents / 10000 * Resolution)
 	Return Pixels
@@ -46,7 +81,9 @@ GetLayoutsPerMonitor(AppliedLayouts, ActiveMonitors) {
 				"LayoutType",
 				layout['applied-layout']['type'],
 				"LayoutUUID",
-				layout['applied-layout']['uuid']
+				layout['applied-layout']['uuid'],
+				"ZoneCount",
+				layout['applied-layout']['zone-count']
 			)
 		}
 	}
@@ -67,7 +104,8 @@ GetZonesBoundaries(CustomLayouts, LayoutsPerMonitor) {
 				}
 			case "rows": ;unsupported yet
 			case "columns": ;unsupported yet
-			case "grid": ;unsupported yet
+			case "grid": GridLayout := GetGridLayoutParams(LayoutInfo["ZoneCount"])
+				ZonesPerMonitor[MonitorID] := LayoutToZones(GridLayout, MonitorID)
 			case "priority-grid": ;unsupported yet
 		}
 	}
