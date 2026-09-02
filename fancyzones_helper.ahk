@@ -83,7 +83,12 @@ ReadConfigs() {
 GetActiveMonitors(EditorParameters) {
 	ActiveMonitors := Map()
 	for monitor in EditorParameters["monitors"] {
-		ActiveMonitors[monitor["monitor-instance-id"]] := monitor["monitor-serial-number"]
+		ActiveMonitors[monitor["monitor-instance-id"]] := Map(
+			"serial-number",
+			monitor["monitor-serial-number"],
+			"monitor-number",
+			monitor["monitor-number"]
+		)
 	}
 	return ActiveMonitors
 
@@ -93,15 +98,17 @@ GetLayoutsPerMonitor(AppliedLayouts, ActiveMonitors) {
 	LayoutsPerMonitor := Map()
 	for layout in AppliedLayouts {
 		MonitorInstance := layout["device"]["monitor-instance"]
-		if ActiveMonitors.Has(MonitorInstance) and layout["device"]["serial-number"] == ActiveMonitors[MonitorInstance] {
-			MonNumber := Integer(layout['device']['monitor-number'])
+		if ActiveMonitors.Has(MonitorInstance) and layout["device"]["serial-number"] == ActiveMonitors[MonitorInstance]["serial-number"] {
+			MonNumber := Integer(ActiveMonitors[MonitorInstance]["monitor-number"])
 			LayoutsPerMonitor[MonNumber] := Map(
 				"LayoutType",
 				layout['applied-layout']['type'],
 				"LayoutUUID",
 				layout['applied-layout']['uuid'],
 				"ZoneCount",
-				layout['applied-layout']['zone-count']
+				layout['applied-layout']['zone-count'],
+				"SerialNumber",
+				layout['device']['serial-number']
 			)
 		}
 	}
